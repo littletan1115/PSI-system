@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>螢幕進銷存系統</title>
+    <!-- 使用 CDN 引入 SDK 與 圖示 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { font-family: sans-serif; background-color: #f8f9fa; margin: 0; padding: 0; }
+        .header { background: #1e73e8; color: white; padding: 20px; text-align: center; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 20px; }
+        .card { background: white; border: 2px solid #28a745; border-radius: 15px; padding: 20px; text-align: center; cursor: pointer; text-decoration: none; color: #28a745; }
+        .card.out { border-color: #dc3545; color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>螢幕進銷存系統</h1>
+    </div>
+    
+    <input type="file" id="cameraInput" accept="image/*" capture="camera" style="display:none">
+
+    <div class="grid">
+        <div class="card" onclick="startOCR('in')">
+            <i class="bi bi-arrow-down-circle" style="font-size: 2rem;"></i>
+            <h3>進貨掃描</h3>
+        </div>
+        <div class="card out" onclick="startOCR('out')">
+            <i class="bi bi-arrow-up-circle" style="font-size: 2rem;"></i>
+            <h3>出貨掃描</h3>
+        </div>
+    </div>
+
+    <script>
+        // 初始化 Supabase - 請確認 Key 是否正確
+        const supabaseUrl = '您的_URL';
+        const supabaseKey = '您的_KEY';
+        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+        function startOCR(type) {
+            const input = document.getElementById('cameraInput');
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) alert('成功取得照片：' + file.name + '\n辨識功能開發中...');
+            };
+            input.click();
+        }
+    </script>
+</body>
+</html>
